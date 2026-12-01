@@ -13,7 +13,7 @@ EventType = Literal[
 ]
 TermKind = Literal["quality", "payment", "delivery", "discount", "condition", "other"]
 ClarificationCode = Literal[
-    "ambiguous_price_basis", "ambiguous_quantity", "unclear_acceptance",
+    "ambiguous_price_basis", "ambiguous_quantity", "missing_trading_details", "unclear_acceptance",
     "unit_mismatch", "unclear_reference",
 ]
 Confidence = Literal["low", "medium", "high"]
@@ -29,9 +29,9 @@ class StartingPrice(StrictModel):
 
 
 class SessionContext(StrictModel):
-    product: str = Field(min_length=1, max_length=60)
-    quantity: float = Field(gt=0, le=1_000_000_000)
-    unit: str = Field(min_length=1, max_length=32)
+    product: str | None = Field(default=None, max_length=60)
+    quantity: float | None = Field(default=None, gt=0, le=1_000_000_000)
+    unit: str | None = Field(default=None, max_length=32)
     startingPrice: StartingPrice | None = None
 
 

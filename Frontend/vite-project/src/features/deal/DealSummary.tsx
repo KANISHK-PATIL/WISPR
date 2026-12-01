@@ -29,8 +29,8 @@ function SummaryColumn({ deal, language, onRetryTranslation }: { deal: Deal; lan
     <h3>{supportedLanguages.find((item) => item.code === language)?.nativeName ?? language}</h3>
     <dl className="deal-summary-list">
     <SummaryRow label={labels.product} englishLabel={english.product} value={deal.terms.product.value || labels.notSpecified} />
-    <SummaryRow label={labels.quantity} englishLabel={english.quantity} value={`${deal.terms.quantity.value} ${unit}`} />
-    <SummaryRow label={labels.pricePerUnit} englishLabel={english.pricePerUnit} value={deal.terms.pricePerUnit.value ? `${formatInrValue(deal.terms.pricePerUnit.value)} / ${unit}` : labels.notSpecified} />
+    <SummaryRow label={labels.quantity} englishLabel={english.quantity} value={deal.terms.quantity.value ? `${deal.terms.quantity.value}${unit ? ` ${unit}` : ''}` : labels.notSpecified} />
+    <SummaryRow label={labels.pricePerUnit} englishLabel={english.pricePerUnit} value={deal.terms.pricePerUnit.value ? `${formatInrValue(deal.terms.pricePerUnit.value)}${unit ? ` / ${unit}` : ''}` : labels.notSpecified} />
     {total && <SummaryRow label={labels.totalAmount} englishLabel={english.totalAmount} value={total.display} detail="Calculated from quantity and price, rounded to the nearest paisa." />}
     {fields.map((field) => <TermSummaryRow key={field} deal={deal} field={field} label={termLabel[field]} englishLabel={englishTermLabel[field]} notSpecified={labels.notSpecified} language={language} onRetryTranslation={onRetryTranslation} />)}
     </dl>

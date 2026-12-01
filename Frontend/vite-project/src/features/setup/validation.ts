@@ -19,9 +19,9 @@ export interface NormalizedSetup {
   sellerName: string | null
   buyerLanguage: LanguageCode
   sellerLanguage: LanguageCode
-  product: string
-  quantity: number
-  unit: (typeof units)[number]['code']
+  product: string | null
+  quantity: number | null
+  unit: (typeof units)[number]['code'] | null
   startingPrice: number | null
   priceSource: StartingPriceSource | null
 }
@@ -51,20 +51,21 @@ export function validateSetup(values: SetupValues): { errors: SetupErrors; norma
   if (characterCount(sellerName) > 50) errors.sellerName = 'Use 50 characters or fewer'
   if (!languageCodes.includes(values.buyerLanguage)) errors.buyerLanguage = 'Select the buyer’s language'
   if (!languageCodes.includes(values.sellerLanguage)) errors.sellerLanguage = 'Select the seller’s language'
-  if (product.length === 0) errors.product = 'Enter a product or service'
-  else if (characterCount(product) > 60) errors.product = 'Use 60 characters or fewer'
+  if (product.length > 0 && characterCount(product) > 60) errors.product = 'Use 60 characters or fewer'
 
   let quantity: number | null = null
-  if (!quantityText || !/^(?:\d+(?:\.\d{1,3})?|\.\d{1,3})$/u.test(quantityText)) {
-    errors.quantity = 'Enter a quantity greater than 0, using up to 3 decimal places'
-  } else {
-    quantity = Number(quantityText)
-    if (!Number.isFinite(quantity) || quantity <= 0 || quantity > 1_000_000) {
-      errors.quantity = 'Enter a quantity greater than 0, up to 1,000,000'
+  if (quantityText) {
+    if (!/^(?:\d+(?:\.\d{1,3})?|\.\d{1,3})$/u.test(quantityText)) {
+      errors.quantity = 'Enter a quantity greater than 0, using up to 3 decimal places'
+    } else {
+      quantity = Number(quantityText)
+      if (!Number.isFinite(quantity) || quantity <= 0 || quantity > 1_000_000) {
+        errors.quantity = 'Enter a quantity greater than 0, up to 1,000,000'
+      }
     }
   }
 
-  if (!unitCodes.includes(values.unit)) errors.unit = 'Select a unit'
+  if (values.unit && !unitCodes.includes(values.unit)) errors.unit = 'Select a unit'
 
   let startingPrice: number | null = null
   let priceSource: StartingPriceSource | null = null
@@ -90,9 +91,9 @@ export function validateSetup(values: SetupValues): { errors: SetupErrors; norma
       sellerName: sellerName || null,
       buyerLanguage: values.buyerLanguage as LanguageCode,
       sellerLanguage: values.sellerLanguage as LanguageCode,
-      product,
-      quantity: quantity as number,
-      unit: values.unit as (typeof units)[number]['code'],
+      product: product || null,
+      quantity,
+      unit: values.unit ? values.unit as (typeof units)[number]['code'] : null,
       startingPrice,
       priceSource: startingPrice === null ? null : priceSource,
     },

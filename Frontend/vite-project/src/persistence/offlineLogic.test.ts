@@ -5,7 +5,7 @@ import { isSyncEligible, pendingSyncWork, shouldStopSync } from './syncQueue'
 import { applySessionTransform } from './sessionTransform'
 import { deterministicBuildId } from '../pwa/buildId'
 import { buildDealDraft } from '../features/deal/dealLogic'
-import type { NegotiationSession } from '../types/session'
+import { normalizeNegotiationSession, type NegotiationSession } from '../types/session'
 
 const createSession = (overrides: Partial<NegotiationSession> = {}): NegotiationSession => ({
   id: 'session-a', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-02T00:00:00.000Z',
@@ -37,6 +37,15 @@ describe('Phase 6 pure persistence and offline logic', () => {
     const newer = summarizeSession(createSession({ id: 'newer', updatedAt: '2026-01-02T00:00:00.000Z', status: 'paused' }))
     expect(orderSessionSummaries([older, newer]).map((item) => item.id)).toEqual(['newer', 'older'])
     expect(newer).toMatchObject({ product: 'Onions', status: 'paused', dealStatus: null, messageCount: 0 })
+  })
+
+  it('persists missing trading details and keeps deal draft values unknown', () => {
+    const session = createSession({ item: { product: null, quantity: null, unit: null } })
+    expect(normalizeNegotiationSession(session)?.item).toEqual({ product: null, quantity: null, unit: null })
+    expect(summarizeSession(session)).toMatchObject({ product: null, quantity: null, unit: null })
+    expect(buildDealDraft(session).terms).toMatchObject({
+      product: { value: '' }, quantity: { value: '' }, unit: { value: '' },
+    })
   })
 
   it('stops the remaining sync queue only for rate limiting', () => {

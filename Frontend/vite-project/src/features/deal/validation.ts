@@ -23,7 +23,7 @@ export function editorValuesFromDeal(terms: import('../../types/deal').DealTerms
   return {
     product: terms.product.value,
     quantity: terms.quantity.value,
-    unit: terms.unit.value as UnitCode,
+    unit: terms.unit.value as UnitCode | '',
     pricePerUnit: terms.pricePerUnit.value ?? '',
     quality: terms.quality?.text ?? '',
     payment: terms.payment?.text ?? '',

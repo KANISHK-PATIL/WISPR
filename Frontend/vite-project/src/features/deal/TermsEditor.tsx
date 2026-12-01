@@ -92,11 +92,11 @@ export function TermsEditor({ session, deal, context, actor, locked, onSave }: {
         <input aria-label={buyerLabels.quantity} inputMode="decimal" value={values.quantity} aria-invalid={Boolean(errors.quantity)} onChange={(event) => { updateValue('quantity', event.target.value); updateValue('quantitySource', { kind: 'manual' }) }} disabled={locked} />
       </Field>
       <Field label={buyerLabels.unit} english={englishLabels.unit} error={errors.unit}>
-        <select aria-label={buyerLabels.unit} value={values.unit} aria-invalid={Boolean(errors.unit)} onChange={(event) => { updateValue('unit', event.target.value as UnitCode); updateValue('unitSource', { kind: 'manual' }) }} disabled={locked}>{units.map((unit) => <option key={unit.code} value={unit.code}>{unit.shortLabel}</option>)}</select>
+        <select aria-label={buyerLabels.unit} value={values.unit} aria-invalid={Boolean(errors.unit)} onChange={(event) => { updateValue('unit', event.target.value as UnitCode | ''); updateValue('unitSource', { kind: 'manual' }) }} disabled={locked}><option value="">Not specified</option>{units.map((unit) => <option key={unit.code} value={unit.code}>{unit.shortLabel}</option>)}</select>
       </Field>
       <div className="price-chooser">
         <h3>{buyerLabels.pricePerUnit}<small>{englishLabels.pricePerUnit}</small></h3>
-        {session.startingPrice && <p className="deal-hint">Setup starting price context: ₹{session.startingPrice.amount} / {session.item.unit} ({session.startingPrice.source}). This is context only; choose an offer or enter a price below.</p>}
+        {session.startingPrice && <p className="deal-hint">Setup starting price context: ₹{session.startingPrice.amount}{session.item.unit ? ` / ${session.item.unit}` : ' per unit (unit not specified)'} ({session.startingPrice.source}). This is context only; choose an offer or enter a price below.</p>}
         {context.hasUnitMismatch && <p className="deal-hint">A conversation offer uses a different unit. Choose carefully; no conversion is applied.</p>}
         <div className="offer-choice-row">
           {latestOffers.buyer && <OfferChoice session={session} offer={latestOffers.buyer} label={buyerLabels.useBuyerOffer} locked={locked} onChoose={() => chooseOffer('buyer')} />}
@@ -127,8 +127,8 @@ function Field({ label, english, error, children }: { label: string; english: st
 }
 
 function OfferChoice({ session, offer, label, locked, onChoose }: { session: NegotiationSession; offer: DealDraftContext['offerHints'][number]; label: string; locked: boolean; onChoose: () => void }) {
-  const unitMismatch = Boolean(offer.unit && offer.unit !== session.item.unit)
-  return <div className="offer-choice"><p>{label}</p><strong>₹{offer.amount} / {offer.unit ?? session.item.unit}</strong>
+  const unitMismatch = Boolean(offer.unit && session.item.unit && offer.unit !== session.item.unit)
+  return <div className="offer-choice"><p>{label}</p><strong>₹{offer.amount}{offer.unit ? ` / ${offer.unit}` : session.item.unit ? ` / ${session.item.unit}` : ''}</strong>
     {unitMismatch && <small>This offer uses a different unit. Enter a price manually after reviewing it; no conversion was made.</small>}
     <button type="button" disabled={locked || unitMismatch} onClick={onChoose}>{label}</button>
     <a href={`/negotiation/${session.id}#message-${offer.messageId}`}>Source message</a>

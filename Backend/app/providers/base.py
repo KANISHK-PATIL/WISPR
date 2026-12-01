@@ -20,5 +20,5 @@ class AIProvider(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def extract(self, text: str, recent_messages: list[RecentMessage], session_unit: str) -> ExtractionPayload:
+    def extract(self, text: str, recent_messages: list[RecentMessage], session_unit: str | None) -> ExtractionPayload:
         raise NotImplementedError

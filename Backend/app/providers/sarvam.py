@@ -36,7 +36,7 @@ class SarvamProvider(AIProvider):
             raise ProviderError("ai_bad_response")
         return translated
 
-    def extract(self, text: str, recent_messages: list[RecentMessage], session_unit: str) -> ExtractionPayload:
+    def extract(self, text: str, recent_messages: list[RecentMessage], session_unit: str | None) -> ExtractionPayload:
         context = [message.model_dump() for message in recent_messages[-6:]]
         user_payload = {"message": text, "session_unit": session_unit, "recent_messages": context}
         response = self._post("/v1/chat/completions", {

@@ -192,7 +192,7 @@ export function SetupPage() {
             </fieldset>
 
             <fieldset className="setup-group">
-              <legend>What is being traded</legend>
+      <legend>What is being traded <span className="optional-label">(optional)</span></legend>
               <div className="setup-grid">
                 <div className="form-field form-field--wide">
                   <label htmlFor="product">Product or service</label>

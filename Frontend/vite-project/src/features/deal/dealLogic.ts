@@ -48,9 +48,9 @@ export function buildDealDraft(session: NegotiationSession, now = new Date().toI
     createdAt: now,
     updatedAt: now,
     terms: {
-      product: { value: session.item.product, source: { kind: 'setup' } },
-      quantity: { value: String(session.item.quantity), source: { kind: 'setup' } },
-      unit: { value: session.item.unit, source: { kind: 'setup' } },
+      product: { value: session.item.product ?? '', source: { kind: 'setup' } },
+      quantity: { value: session.item.quantity === null ? '' : String(session.item.quantity), source: { kind: 'setup' } },
+      unit: { value: session.item.unit ?? '', source: { kind: 'setup' } },
       pricePerUnit: { value: null, source: null },
       quality: null,
       payment: null,
@@ -86,7 +86,7 @@ export function buildDealDraftContext(session: NegotiationSession): DealDraftCon
     messageId: item.messageId, sequence: session.messages.find((message) => message.id === item.messageId)?.sequence ?? 0, speaker: item.speaker,
   }))
   const clarificationMessages = state.openQuestions.map((question) => ({ messageId: question.messageId, sequence: session.messages.find((message) => message.id === question.messageId)?.sequence ?? 0 }))
-  const hasUnitMismatch = offerHints.some((offer) => offer.unit && offer.unit !== session.item.unit)
+  const hasUnitMismatch = offerHints.some((offer) => offer.unit && session.item.unit && offer.unit !== session.item.unit)
   return { offerHints, termSuggestions, acceptanceMessages, clarificationMessages, hasUnitMismatch }
 }
 
@@ -176,7 +176,7 @@ export function validDealRecord(value: unknown): value is Deal {
   const term = deal.terms as DealTerms
   if (!isRecord(term.product) || typeof term.product.value !== 'string' || term.product.value.length > 60 || !isSource(term.product.source) ||
     !isRecord(term.quantity) || typeof term.quantity.value !== 'string' || !isSource(term.quantity.source) ||
-    !isRecord(term.unit) || typeof term.unit.value !== 'string' || !units.some((unit) => unit.code === term.unit.value) || !isSource(term.unit.source) ||
+    !isRecord(term.unit) || typeof term.unit.value !== 'string' || !(term.unit.value === '' || units.some((unit) => unit.code === term.unit.value)) || !isSource(term.unit.source) ||
     !isRecord(term.pricePerUnit) || !(term.pricePerUnit.value === null || (typeof term.pricePerUnit.value === 'string' && term.pricePerUnit.value.length <= 32)) ||
     !(term.pricePerUnit.source === null || isSource(term.pricePerUnit.source))) return false
   if (!termFields.every((field) => term[field] === null || isTextTerm(term[field], field === 'additional' ? 300 : 200))) return false
