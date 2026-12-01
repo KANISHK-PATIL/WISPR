@@ -22,9 +22,9 @@ export function SessionDetails({ session }: { session: NegotiationSession }) {
       <Detail label="Buyer language" value={buyerLanguage ? `${buyerLanguage.nativeName} (${buyerLanguage.englishName})` : session.buyer.languageCode} />
       <Detail label="Seller" value={speakerNameFor('seller', session.seller.name)} />
       <Detail label="Seller language" value={sellerLanguage ? `${sellerLanguage.nativeName} (${sellerLanguage.englishName})` : session.seller.languageCode} />
-      <Detail label="Product or service" value={session.item.product} />
-      <Detail label="Quantity" value={`${session.item.quantity} ${unit?.label ?? session.item.unit}`} />
-      {session.startingPrice && <Detail label="Starting price · context only" value={`₹${session.startingPrice.amount} per ${unit?.shortLabel ?? session.item.unit} · ${speakerNameFor(session.startingPrice.source, null)}`} />}
+      <Detail label="Product or service" value={session.item.product ?? 'Not provided'} />
+      <Detail label="Quantity" value={session.item.quantity === null ? 'Not provided' : `${session.item.quantity}${unit ? ` ${unit.label}` : session.item.unit ? ` ${session.item.unit}` : ''}`} />
+      {session.startingPrice && <Detail label="Starting price · context only" value={`₹${session.startingPrice.amount} per ${unit?.shortLabel ?? (session.item.unit ?? 'unit not specified')} · ${speakerNameFor(session.startingPrice.source, null)}`} />}
     </dl>
     <p>Shared context for this conversation. No agreement is recorded here.</p>
   </details>

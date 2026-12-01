@@ -37,7 +37,7 @@ export interface NegotiationSession {
   updatedAt: string
   buyer: { name: string | null; languageCode: LanguageCode }
   seller: { name: string | null; languageCode: LanguageCode }
-  item: { product: string; quantity: number; unit: UnitCode }
+  item: { product: string | null; quantity: number | null; unit: UnitCode | null }
   startingPrice: {
     amount: number
     currency: 'INR'
@@ -86,9 +86,9 @@ export function isNegotiationSession(value: unknown): value is NegotiationSessio
     !(sellerRecord.name === null || typeof sellerRecord.name === 'string') ||
     typeof buyerRecord.languageCode !== 'string' || !languageCodes.includes(buyerRecord.languageCode) ||
     typeof sellerRecord.languageCode !== 'string' || !languageCodes.includes(sellerRecord.languageCode) ||
-    typeof itemRecord.product !== 'string' || itemRecord.product.length < 1 || itemRecord.product.length > 60 ||
-    typeof itemRecord.quantity !== 'number' || !Number.isFinite(itemRecord.quantity) || itemRecord.quantity <= 0 ||
-    typeof itemRecord.unit !== 'string' || !unitCodes.includes(itemRecord.unit)
+    !(itemRecord.product === null || (typeof itemRecord.product === 'string' && itemRecord.product.length <= 60)) ||
+    !(itemRecord.quantity === null || (typeof itemRecord.quantity === 'number' && Number.isFinite(itemRecord.quantity) && itemRecord.quantity > 0 && itemRecord.quantity <= 1_000_000)) ||
+    !(itemRecord.unit === null || (typeof itemRecord.unit === 'string' && unitCodes.includes(itemRecord.unit)))
   ) return false
 
   let validPrice = price === null

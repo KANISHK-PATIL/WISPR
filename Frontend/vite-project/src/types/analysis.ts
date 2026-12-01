@@ -3,7 +3,7 @@ export type TranslationStatus = 'pending' | 'done' | 'not_needed' | 'failed'
 export type AnalysisStatus = 'pending' | 'done' | 'unavailable' | 'failed'
 export type AnalysisEventType = 'price_proposal' | 'acceptance' | 'rejection' | 'conditional_acceptance' | 'change_request' | 'question' | 'other'
 export type AnalysisTermKind = 'quality' | 'payment' | 'delivery' | 'discount' | 'condition' | 'other'
-export type ClarificationCode = 'ambiguous_price_basis' | 'ambiguous_quantity' | 'unclear_acceptance' | 'unit_mismatch' | 'unclear_reference'
+export type ClarificationCode = 'ambiguous_price_basis' | 'ambiguous_quantity' | 'missing_trading_details' | 'unclear_acceptance' | 'unit_mismatch' | 'unclear_reference'
 
 export interface AnalysisEvent {
   type: AnalysisEventType
@@ -59,9 +59,9 @@ export interface AnalyzeMessageRequest {
   sourceLanguageCode: ApiLanguageCode
   targetLanguageCode: ApiLanguageCode
   session: {
-    product: string
-    quantity: number
-    unit: string
+    product: string | null
+    quantity: number | null
+    unit: string | null
     startingPrice: { amount: number; source: 'buyer' | 'seller' } | null
   }
   recentMessages: { speaker: 'buyer' | 'seller'; text: string; languageCode: ApiLanguageCode }[]

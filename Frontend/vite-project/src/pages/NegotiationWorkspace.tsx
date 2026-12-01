@@ -133,7 +133,7 @@ export function NegotiationWorkspace() {
       <div className="conversation-shell">
         <header className="conversation-heading">
           <h1 id="workspace-title">Conversation</h1>
-          <p>{sessionName} · {activeSession.item.product}</p>
+          <p>{sessionName}{activeSession.item.product ? ` · ${activeSession.item.product}` : ''}</p>
         </header>
         <AiHealthBanner state={aiHealth.state} onRetry={aiHealth.retry} />
         <SessionControls status={activeSession.status} activeSpeaker={speaker} buyerName={activeSession.buyer.name} sellerName={activeSession.seller.name} hasDeal={Boolean(activeSession.deal)} busy={controlBusy}

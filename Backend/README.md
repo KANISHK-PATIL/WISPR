@@ -18,7 +18,7 @@ It makes one Hindi-to-Marathi translation request and one extraction request thr
 
 Then check the UI:
 
-1. The health banner says **Sarvam AI connected**.
+1. The health banner says **Backend reachable · Sarvam selected**. The global status reports the result of the latest Sarvam request separately; a backend health response does not probe Sarvam.
 2. Send a Hindi message while the other participant is set to Marathi; a translation appears.
 3. The translation badge says **Sarvam AI**.
 4. Send a price phrase such as “I offer 20 rupees per kg.” and confirm the tracker picks up the price suggestion.

@@ -23,7 +23,7 @@ export interface TermTranslation {
 export interface DealTerms {
   product: { value: string; source: FieldSource }
   quantity: { value: string; source: FieldSource }
-  unit: { value: UnitCode; source: FieldSource }
+  unit: { value: UnitCode | ''; source: FieldSource }
   pricePerUnit: DealPrice
   quality: TextTerm | null
   payment: TextTerm | null
@@ -61,7 +61,7 @@ export interface DealDraftContext { offerHints: OfferHint[]; termSuggestions: Te
 export interface DealEditorValues {
   product: string
   quantity: string
-  unit: UnitCode
+  unit: UnitCode | ''
   pricePerUnit: string
   quality: string
   payment: string

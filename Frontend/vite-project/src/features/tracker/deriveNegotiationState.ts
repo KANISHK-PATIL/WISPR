@@ -36,6 +36,7 @@ export interface NegotiationState {
 const clarificationText: Record<ClarificationCode, string> = {
   ambiguous_price_basis: 'The price basis is unclear.',
   ambiguous_quantity: 'The quantity is unclear.',
+  missing_trading_details: 'Product, quantity or unit needs clarification.',
   unclear_acceptance: 'It is unclear whether this is an acceptance.',
   unit_mismatch: 'The unit differs from the unit in the session details.',
   unclear_reference: 'It is unclear what this message refers to.',

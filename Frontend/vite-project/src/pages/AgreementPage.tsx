@@ -71,8 +71,8 @@ function buildCopyText(deal: Deal, session: NegotiationSession): string {
     const labels = dealLabelsFor(language)
     const unit = deal.terms.unit.value
     lines.push(`${labels.product}: ${deal.terms.product.value || labels.notSpecified}`)
-    lines.push(`${labels.quantity}: ${deal.terms.quantity.value} ${unit}`)
-    lines.push(`${labels.pricePerUnit}: ${deal.terms.pricePerUnit.value ? `${formatInrValue(deal.terms.pricePerUnit.value)} / ${unit}` : labels.notSpecified}`)
+    lines.push(`${labels.quantity}: ${deal.terms.quantity.value ? `${deal.terms.quantity.value}${unit ? ` ${unit}` : ''}` : labels.notSpecified}`)
+    lines.push(`${labels.pricePerUnit}: ${deal.terms.pricePerUnit.value ? `${formatInrValue(deal.terms.pricePerUnit.value)}${unit ? ` / ${unit}` : ''}` : labels.notSpecified}`)
     const total = deal.terms.pricePerUnit.value ? computeTotal(deal.terms.pricePerUnit.value, deal.terms.quantity.value) : null
     if (total) lines.push(`${labels.totalAmount}: ${total.display}`)
     for (const field of ['quality', 'payment', 'delivery', 'discounts', 'additional'] as const satisfies readonly TermFieldName[]) {

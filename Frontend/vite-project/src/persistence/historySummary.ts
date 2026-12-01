@@ -5,9 +5,9 @@ import type { NegotiationSession, SessionStatus } from '../types/session'
 export interface SessionSummary {
   id: string
   updatedAt: string
-  product: string
-  quantity: number
-  unit: string
+  product: string | null
+  quantity: number | null
+  unit: string | null
   buyerName: string | null
   sellerName: string | null
   buyerLanguage: string

@@ -76,7 +76,7 @@ export function DealReviewPage() {
   const saveTerms = (terms: Deal['terms']) => runAction(() => repository.updateDealTerms(session.id, terms, editorActor))
   const confirm = (speaker: Speaker) => { void runAction(() => repository.confirmDeal(session.id, speaker), speaker) }
 
-  return <Section className="deal-page" aria-labelledby="deal-review-title"><Container><div className="deal-page-heading"><div><p className="eyebrow">Review together</p><h1 id="deal-review-title">Deal review</h1><p>{session.item.product} · Version {deal.version}</p></div><StatusBadge status={deal} /></div>
+  return <Section className="deal-page" aria-labelledby="deal-review-title"><Container><div className="deal-page-heading"><div><p className="eyebrow">Review together</p><h1 id="deal-review-title">Deal review</h1><p>{session.item.product ? `${session.item.product} · ` : ''}Version {deal.version}</p></div><StatusBadge status={deal} /></div>
     {error && <p className="deal-error-summary" role="alert">{error}</p>}
     {announcement && <p className="sr-only" role="status" aria-live="polite">{announcement}</p>}
     {status === 'rejected' && <div className="deal-final-banner" role="status"><strong>This proposal was rejected.</strong> Rejection is final. <Link to="/">Go home</Link></div>}

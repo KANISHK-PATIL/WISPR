@@ -79,7 +79,7 @@ class DemoProvider(AIProvider):
             raise ProviderError("demo_phrase_unknown")
         return translation.replace("{number}", number or "")
 
-    def extract(self, text: str, recent_messages: list[RecentMessage], session_unit: str) -> ExtractionPayload:
+    def extract(self, text: str, recent_messages: list[RecentMessage], session_unit: str | None) -> ExtractionPayload:
         normalized = unicodedata.normalize("NFC", text)
         folded = normalized.casefold()
         ascii_text = _ascii_digits(normalized)
@@ -126,7 +126,7 @@ class DemoProvider(AIProvider):
         return ExtractionPayload(events=events, terms=terms, clarifications=list(dict.fromkeys(clarifications)))
 
 
-def _explicit_unit(text: str, session_unit: str) -> str | None:
+def _explicit_unit(text: str, session_unit: str | None) -> str | None:
     aliases = {
         "kg": ("kg", "kilogram", "किलो", "किलोग्राम", "किलो그램", "কেজি", "கிலோ", "కిలో"),
         "quintal": ("quintal", "क्विंटल", "কুইন্টাল", "குவிண்டால்", "క్వింటాల్"),
@@ -136,7 +136,9 @@ def _explicit_unit(text: str, session_unit: str) -> str | None:
         "litre": ("litre", "liter", "लीटर", "লিটার", "லிட்டர்", "లీటర్"),
         "bag": ("bag", "बोरी", "ব্যাগ", "பை", "సంచి"),
     }
-    for alias in aliases.get(session_unit.casefold(), (session_unit.casefold(),)):
-        if alias and alias in text:
-            return session_unit
+    candidates = [(session_unit, aliases.get(session_unit.casefold(), (session_unit.casefold(),)))] if session_unit else list(aliases.items())
+    for code, unit_aliases in candidates:
+        for alias in unit_aliases:
+            if alias and alias in text:
+                return code
     return None
